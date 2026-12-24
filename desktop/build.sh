@@ -10,8 +10,9 @@ mkdir -p "$TMPDIR"
 A=dist/PrintLocal.app/Contents
 mkdir -p "$A/MacOS" "$A/Resources"
 compile(){
- "$L/rustc/bin/rustc" --sysroot "$L/rust-std" --edition 2021 -O -L "$L" --extern roxmltree="$L/libroxmltree.rlib" "$@"
+ "$L/rustc/bin/rustc" --sysroot "$L/rust-std" --remap-path-prefix "$PWD=." --edition 2021 -O -L "$L" --extern roxmltree="$L/libroxmltree.rlib" "$@"
 }
+"$L/rustc/bin/rustc" --sysroot "$L/rust-std" --remap-path-prefix "$PWD=." --edition 2021 -O --crate-type rlib --crate-name roxmltree --cfg 'feature="std"' "$L/roxmltree-0.20.0/src/lib.rs" -o "$L/libroxmltree.rlib"
 compile --crate-type rlib --crate-name probe experiments/probe.rs -o "$L/libprobe.rlib"
 compile -C opt-level=z -C codegen-units=1 -C lto=fat -C panic=abort --extern probe="$L/libprobe.rlib" desktop/main.rs -o "$L/Reader-arm64"
 compile --extern probe="$L/libprobe.rlib" --test desktop/main.rs -o "$L/test-ink"
@@ -20,7 +21,7 @@ ARCHS="-arch arm64"
 if [ "$UNIVERSAL" = 1 ]; then
     X=x86_64-apple-darwin
     mkdir -p "$L/$X"
-    intel(){ "$L/rustc/bin/rustc" --sysroot "$L/rust-std" --edition 2021 -O --target "$X" -L "$L/$X" "$@"; }
+    intel(){ "$L/rustc/bin/rustc" --sysroot "$L/rust-std" --remap-path-prefix "$PWD=." --edition 2021 -O --target "$X" -L "$L/$X" "$@"; }
     intel --crate-type rlib --crate-name roxmltree --cfg 'feature="std"' "$L/roxmltree-0.20.0/src/lib.rs" -o "$L/$X/libroxmltree.rlib"
     intel --crate-type rlib --crate-name probe --extern roxmltree="$L/$X/libroxmltree.rlib" experiments/probe.rs -o "$L/$X/libprobe.rlib"
     intel -C opt-level=z -C codegen-units=1 -C lto=fat -C panic=abort --extern roxmltree="$L/$X/libroxmltree.rlib" --extern probe="$L/$X/libprobe.rlib" desktop/main.rs -o "$L/Reader-x86_64"

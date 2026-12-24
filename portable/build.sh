@@ -40,7 +40,7 @@ LINK
   fi
   mkdir -p "$output" "$L/$target"
   build(){
-    "$L/rustc/bin/rustc" --edition 2021 --sysroot "$L/rust-std" --target "$target" -C linker="$linker" $rflags -L "$L/$target" "$@"
+    "$L/rustc/bin/rustc" --edition 2021 --sysroot "$L/rust-std" --remap-path-prefix "$PWD=." --target "$target" -C linker="$linker" $rflags -L "$L/$target" "$@"
   }
   build -C opt-level=s --crate-type lib --crate-name roxmltree --cfg 'feature="std"' "$L/roxmltree-0.20.0/src/lib.rs" -o "$L/$target/libroxmltree.rlib"
   build -C opt-level=s --crate-type lib --crate-name probe --extern roxmltree="$L/$target/libroxmltree.rlib" experiments/probe.rs -o "$L/$target/libprobe.rlib"
