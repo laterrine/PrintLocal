@@ -1,0 +1,43 @@
+<section class="work" id="printWork" hidden>
+<div class="panel stage">
+<div class="sheet"><img id="paper" alt="Aperçu de la page à imprimer" hidden><div id="emptyDoc">@icon(printer)<strong>Glissez vos fichiers ici</strong><small>PDF, JPEG, PNG ou HEIC · 100 Mo max.</small><button class="primary" id="choose">Choisir un fichier</button></div></div>
+<div class="row strip" id="pager" hidden><button id="prev" aria-label="Page précédente">‹</button><span id="counter"></span><button id="next" aria-label="Page suivante">›</button></div>
+</div>
+<div class="panel controls">
+
+<div id="fileBlock" hidden><p id="fileName"></p><button id="nextFile" hidden></button><div class="row"><button id="replace">Remplacer</button><button id="clear">Retirer</button></div></div>
+<label>Mode<select id="pMode"><option value="color">Couleur</option><option value="gray">Noir et blanc</option></select></label>
+<div id="range" class="fields" hidden><label>De la page<input type="number" id="first" min="1" value="1"></label><label>À la page<input type="number" min="1" id="last" value="1"></label></div>
+<label>Exemplaires<input type="number" id="copies" min="1" max="10" value="1"></label>
+<details><summary>Plus d’options</summary><div class="fields">
+<label>Papier<select id="media"><option value="0">A4 (210 × 297 mm)</option><option value="1">A5 (148 × 210 mm)</option><option value="2">Lettre US (8,5 × 11")</option><option value="3">A6 (105 × 148 mm)</option><option value="4">A3 (297 × 420 mm)</option><option value="5">Légal US (8,5 × 14")</option><option value="6">Executive (7,25 × 10,5")</option><option value="7">B5 JIS (182 × 257 mm)</option><option value="8">Photo 10 × 15 cm (4 × 6")</option><option value="9">Photo 13 × 18 cm (5 × 7")</option><option value="10">Photo 20 × 25 cm (8 × 10")</option><option value="11">Hagaki (100 × 148 mm)</option><option value="12">Enveloppe DL (110 × 220 mm)</option><option value="13">Enveloppe C6 (114 × 162 mm)</option><option value="14">Enveloppe N°10 (4,125 × 9,5")</option></select></label>
+<label>Orientation<select id="orientation"><option>Portrait</option><option>Paysage</option></select></label>
+<label>Qualité<select id="quality"><option value="4">Normale</option><option value="3">Brouillon</option><option value="5">Haute</option></select></label>
+<label>Faces<select id="duplex"><option>Recto</option><option id="duplexOpt">Recto verso manuel</option></select></label></div></details>
+<small id="rangeHelp"></small>
+<button class="primary" id="printNow">@icon(printer)Imprimer</button>
+</div></section>
+<section class="work" id="scanWork" hidden>
+<div class="panel stage"><div class="sheet"><div id="photo" hidden><img id="scanned" alt="Page numérisée" draggable="false"><div id="selection" hidden></div></div><div id="emptyScan">@icon(scan-line)<strong>Vitre du scanner</strong><small>Placez le document face contre la vitre ou dans le chargeur.</small></div></div>
+<div class="strip row" id="exports" hidden><button id="back" aria-label="Scan précédent">‹</button><span id="position"></span><button id="forward" aria-label="Scan suivant">›</button><button id="discard">Retirer</button></div></div>
+<div class="panel controls">
+<label id="scanSourceRow" hidden>Source<select id="scanSource"><option value="platen">Vitre</option></select></label>
+<label>Mode<select id="sMode"><option value="color">Couleur</option><option value="gray">Niveaux de gris</option></select></label>
+<label>Résolution<select id="dpi"></select></label>
+<small id="scanHelp" role="status" aria-live="polite"></small>
+<div id="edits" hidden><div class="row"><button id="rotate">Pivoter</button><button id="crop">Recadrer</button></div>
+<div id="cropKeys" class="fields" hidden><label>Gauche %<input type="number" id="cropX" min="0" max="95" value="5"></label><label>Haut %<input type="number" id="cropY" min="0" max="95" value="5"></label><label>Largeur %<input type="number" id="cropW" min="5" max="100" value="90"></label><label>Hauteur %<input type="number" id="cropH" min="5" max="100" value="90"></label></div>
+<label>Export<select id="kind"><option value="pdf">PDF · Toutes les pages</option><option value="jpg">JPEG · Page active</option><option value="txt">Texte · OCR</option></select></label>
+<label class="inline"><input type="checkbox" id="small">Compresser</label>
+<button id="save">Enregistrer</button></div>
+<button class="primary" id="scanNow">@icon(scan-line)Numériser</button>
+</div></section>
+<section id="network" class="panel controls" hidden>
+<small id="wifiTip"></small>
+<div id="netBlock" hidden><div class="row"><h2>Réseaux vus par l’imprimante</h2><button id="netRefresh">Actualiser la liste</button></div>
+<button id="netPair">Appairer pour voir les réseaux</button>
+<ul id="nets" aria-label="Réseaux Wi-Fi vus par l’imprimante"></ul><small id="netNote" role="status"></small></div>
+<button id="direct" class="primary">@icon(wifi)Configurer le Wi-Fi</button>
+<button id="openEwsNet" hidden>Ouvrir la page web locale</button>
+<p id="directMessage" role="status"></p></section>
+<section id="task" class="panel" hidden><div class="row"><span id="jobMessage" role="status"></span><button id="cancel" hidden>Annuler</button></div><progress id="progress" hidden></progress></section>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24" height="24" viewBox="0 0 24 24">
+  <title>refresh-cw.svg</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path d="M7 3 L15 3 L15 4 L7 4 Z M20 3 L22 3 L22 4 L20 4 Z M7 4 L18 4 L18 5 L7 5 Z M20 4 L22 4 L22 5 L20 5 Z M4 5 L18 5 L18 6 L4 6 Z M20 5 L22 5 L22 6 L20 6 Z M4 6 L7 6 L7 7 L4 7 Z M15 6 L22 6 L22 7 L15 7 Z M2 7 L7 7 L7 8 L2 8 Z M15 7 L22 7 L22 8 L15 8 Z M2 8 L5 8 L5 9 L2 9 Z M18 8 L22 8 L22 9 L18 9 Z M2 9 L5 9 L5 10 L2 10 Z M14 9 L22 9 L22 10 L14 10 Z M14 10 L22 10 L22 11 L14 11 Z M14 11 L22 11 L22 12 L14 12 Z M2 12 L10 12 L10 13 L2 13 Z M2 13 L10 13 L10 14 L2 14 Z M2 14 L10 14 L10 15 L2 15 Z M19 14 L22 14 L22 15 L19 15 Z M2 15 L6 15 L6 16 L2 16 Z M19 15 L22 15 L22 16 L19 16 Z M2 16 L9 16 L9 17 L2 17 Z M17 16 L22 16 L22 17 L17 17 Z M2 17 L9 17 L9 18 L2 18 Z M17 17 L20 17 L20 18 L17 18 Z M2 18 L4 18 L4 19 L2 19 Z M6 18 L20 18 L20 19 L6 19 Z M2 19 L4 19 L4 20 L2 20 Z M6 19 L17 19 L17 20 L6 20 Z M2 20 L4 20 L4 21 L2 21 Z M9 20 L17 20 L17 21 L9 21 Z" fill="#000000"/>
+    <rect x="20" y="10" width="2" height="2" fill="#ec008c"/>
+    <rect x="2" y="12" width="2" height="2" fill="#00b7eb"/>
+    <rect x="20" y="19" width="2" height="2" fill="#ffed00"/>
+  </g>
+</svg>

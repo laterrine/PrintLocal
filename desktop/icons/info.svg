@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24" height="24" viewBox="0 0 24 24">
+  <title>info.svg</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path d="M8 2 L16 2 L16 3 L8 3 Z M6 3 L18 3 L18 4 L6 4 Z M5 4 L19 4 L19 5 L5 5 Z M4 5 L20 5 L20 6 L4 6 Z M3 6 L11 6 L11 7 L3 7 Z M14 6 L21 6 L21 7 L14 7 Z M3 7 L11 7 L11 8 L3 8 Z M14 7 L21 7 L21 8 L14 8 Z M2 8 L11 8 L11 9 L2 9 Z M14 8 L22 8 L22 9 L14 9 Z M2 9 L22 9 L22 10 L2 10 Z M2 10 L22 10 L22 11 L2 11 Z M2 11 L11 11 L11 12 L2 12 Z M14 11 L22 11 L22 12 L14 12 Z M2 12 L11 12 L11 13 L2 13 Z M14 12 L22 12 L22 13 L14 13 Z M2 13 L11 13 L11 14 L2 14 Z M14 13 L22 13 L22 14 L14 14 Z M2 14 L11 14 L11 15 L2 15 Z M14 14 L22 14 L22 15 L14 15 Z M2 15 L11 15 L11 16 L2 16 Z M14 15 L22 15 L22 16 L14 16 Z M3 16 L11 16 L11 17 L3 17 Z M14 16 L21 16 L21 17 L14 17 Z M3 17 L11 17 L11 18 L3 18 Z M14 17 L21 17 L21 18 L14 18 Z M4 18 L20 18 L20 19 L4 19 Z M5 19 L19 19 L19 20 L5 20 Z M6 20 L18 20 L18 21 L6 21 Z M8 21 L16 21 L16 22 L8 22 Z" fill="#000000"/>
+    <path d="M2 16 L2 13 L3 13 L3 16 Z M3 16 L3 13 L4 13 L4 16 Z" fill="#ec008c"/>
+    <path d="M20 11 L20 8 L21 8 L21 11 Z M21 11 L21 8 L22 8 L22 11 Z" fill="#ffed00"/>
+    <rect x="8" y="3" width="2" height="2" fill="#00b7eb"/>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24" height="24" viewBox="0 0 24 24">
+  <title>moon.svg</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path d="M8 2 L13 2 L13 3 L8 3 Z M6 3 L11 3 L11 4 L6 4 Z M5 4 L10 4 L10 5 L5 5 Z M4 5 L6 5 L6 6 L4 6 Z M8 5 L9 5 L9 6 L8 6 Z M3 6 L6 6 L6 7 L3 7 Z M3 7 L8 7 L8 8 L3 8 Z M2 8 L7 8 L7 9 L2 9 Z M2 9 L7 9 L7 10 L2 10 Z M2 10 L7 10 L7 11 L2 11 Z M2 11 L7 11 L7 12 L2 12 Z M2 12 L8 12 L8 13 L2 13 Z M2 13 L8 13 L8 14 L2 14 Z M2 14 L9 14 L9 15 L2 15 Z M2 15 L10 15 L10 16 L2 16 Z M3 16 L11 16 L11 17 L3 17 Z M3 17 L12 17 L12 18 L3 18 Z M4 18 L14 18 L14 19 L4 19 Z M5 19 L19 19 L19 20 L5 20 Z M6 20 L18 20 L18 21 L6 21 Z M8 21 L16 21 L16 22 L8 22 Z" fill="#000000"/>
+    <path d="M6 5 L8 5 L8 6 L6 6 Z M6 6 L8 6 L8 7 L6 7 Z" fill="#00b7eb"/>
+    <path d="M4 10 L4 7 L5 7 L5 10 Z M5 10 L5 7 L6 7 L6 10 Z" fill="#ec008c"/>
+    <rect x="2" y="10" width="2" height="3" fill="#ffed00"/>
+  </g>
+</svg>

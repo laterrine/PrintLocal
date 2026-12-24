@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+.env*
+reports/
+*.log
+*.pcap*
+*.har
+*.pem
+*.key
+bin/
+obj/
+target/
+node_modules/
+dist/
+/.lab/

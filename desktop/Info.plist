@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleIconFile</key><string>App</string>
+<key>CFBundleName</key><string>PrintLocal</string>
+<key>CFBundleExecutable</key><string>PrintLocal</string>
+<key>CFBundleIdentifier</key><string>local.printlocal.desktop</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>7</string>
+<key>CFBundleShortVersionString</key><string>0.7</string>
+<key>LSMinimumSystemVersion</key><string>12.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSLocalNetworkUsageDescription</key><string>Retrouver votre DeskJet et configurer le Wi-Fi, imprimer et numériser sur votre réseau local.</string>
+<key>NSBonjourServices</key><array><string>_ipp._tcp</string></array>
+</dict></plist>

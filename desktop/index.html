@@ -1,0 +1,279 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>PrintLocal</title>
+<style>
+*{box-sizing:border-box}body{--paper:#fff;--side:#f8f9fa;--line:#e4e6e9;--ink:#191a1d;--sub:#636972;--hover:#edeff2;--good:#08714d;--tint:#e7f7ef;--shadow:0 1px 3px #10182808; margin:0;color:var(--ink);background:var(--paper);font:14px -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;letter-spacing:-.014em}
+body.dark{color-scheme:dark;--paper:#191a1c;--side:#131416;--line:#35363a;--ink:#f4f4f5;--sub:#b1b5be;--hover:#2a2b30;--good:#7fe0b0;--tint:#103529}
+button{color:inherit;font:inherit;letter-spacing:inherit;background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:500;transition:background .16s,transform .15s,box-shadow .16s;border-radius:8px;padding:0 12px;min-height:37px}
+button:hover{background:var(--hover)}button:active{transform:scale(.97)}button:focus-visible{outline:3px solid #3095df;outline-offset:3px}button:disabled{opacity:.65;cursor:progress}svg.lucide{width:17px;height:17px;stroke-width:1.75;flex-shrink:0}
+aside{position:fixed;inset:0 auto 0 0;width:202px;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:0 13px 20px}
+.brand{height:74px;padding-left:9px;display:flex;align-items:center;gap:10px;font-size:19px;font-weight:680;letter-spacing:-.055em}
+.brand i{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;background:var(--ink);color:var(--paper)}.brand svg.lucide{width:20px;height:20px}
+nav{display:grid;gap:5px}nav button{color:var(--sub);min-height:40px}nav button[aria-current]{background:var(--paper);box-shadow:0 1px 3px #0001,inset 0 0 0 1px var(--line);color:var(--ink);font-weight:600}
+small,.muted{color:var(--sub);font-size:13px;font-weight:400}
+main{margin-left:202px}
+.dark .moon,body:not(.dark) .sun,[hidden]{display:none!important}
+#content{margin:auto;max-width:1120px;padding:27px 32px 22px}
+.row,.title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:-.045em;font-weight:650}h2{font-size:17px;font-weight:610;letter-spacing:-.026em}
+#refresh{background:var(--ink);color:var(--paper);font-size:13px;gap:8px;padding:0 11px}
+#refresh:hover{opacity:.86}#refresh:disabled svg{animation:spin 1s linear infinite}
+.panel{border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.hero{margin:22px 0 18px;position:relative;display:flex;align-items:center;min-height:222px;padding:24px 28px;background:linear-gradient(108deg,var(--paper) 40%,var(--side))}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(var(--line) 1px,transparent 1.2px) 0 0/14px 14px;mask-image:linear-gradient(90deg,transparent 40%,black)}
+.hero article{position:relative;z-index:1;max-width:58%}.hero h2{font-size:24px;letter-spacing:-.045em;margin:13px 0 5px}
+.machine{position:absolute;width:41%;max-width:342px;right:5%;height:94%;top:3%;filter:drop-shadow(0 6px 5px #142b4210)}
+.badge{display:inline-flex;align-items:center;border-radius:20px;background:var(--hover);font-size:12px;font-weight:550;padding:5px 10px}.online{background:var(--tint);color:var(--good)}
+#identity{margin:-2px 0 4px;font-size:13px;color:var(--sub)}#identity:empty{display:none}
+#lostHelp{margin:-4px 0 18px}#lostHelp h2{margin-bottom:10px}#lostHelp ul{margin:0;padding-left:19px;line-height:1.6;color:var(--sub)}
+.manual{display:flex;gap:8px;margin-top:10px;align-items:center}.manual input{min-height:33px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit;width:170px}.manual button{min-height:33px;border:1px solid var(--line)}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.box{padding:21px 22px 23px}.box h2{display:flex;align-items:center;gap:9px;margin-bottom:19px}.box h2 svg{color:var(--sub)}
+.ink{padding-top:2px}.ink+.ink{margin-top:19px}.number{font-weight:600;font-variant-numeric:tabular-nums}
+.track{height:9px;background:var(--hover);border-radius:7px;margin-top:10px;overflow:hidden}.track div{height:100%;width:0;border-radius:7px;background:var(--ink);transition:width .6s cubic-bezier(.16,1,.3,1)}
+#cbar{background:linear-gradient(90deg,#00abd9 0 32.6%,var(--paper) 32.6% 33.6%,#e44799 33.6% 66.3%,var(--paper) 66.3% 67.3%,#f5c12b 67.3%)}
+
+.action{width:100%;text-align:left;padding:10px 0;gap:12px;min-height:68px}.action+.action{border-top:1px solid var(--line);border-radius:0}
+.action i{display:grid;place-items:center;width:37px;height:37px;background:var(--side);border:1px solid var(--line);border-radius:10px}.action>svg{margin-left:auto;color:var(--sub);transition:transform .2s}.action:hover>svg{transform:translateX(3px)}.action:hover{background:transparent}.action:hover i{background:var(--hover)}
+
+#details{margin-top:23px;padding:24px}#details .row{padding:18px 0;border-top:1px solid var(--line)}#details .row span:last-child{text-align:right;font-weight:550}#details h2{margin-bottom:20px}
+.enter{animation:appear .26s ease-out}@keyframes appear{from{opacity:0;transform:translateY(6px)}}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:950px){aside{width:172px;padding-inline:8px}main{margin-left:172px}#content{padding-inline:19px}.box{padding:17px}.hero{padding:18px}.hero h2{font-size:21px}.machine{right:2%;width:39%}.grid{gap:12px}.action{gap:7px}}
+@media(max-width:835px){.action i{display:none}.box{padding:15px}.hero{min-height:195px}.hero .muted{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@workspaceCSS
+</style></head>
+<body><aside><div class="brand"><i>@icon(printer)</i>PrintLocal</div>
+<nav aria-label="Imprimante">
+<button data-go="0">@icon(layout-dashboard)Vue d’ensemble</button>
+<button data-go="1">@icon(printer)Impression</button>
+<button data-go="2">@icon(scan-line)Numérisation</button>
+<button data-go="3">@icon(info)Informations</button><button data-go="4">@icon(wifi)Wi-Fi</button></nav>
+</aside>
+<main><div id="content"><div class="title"><h1 id="heading"></h1>
+<button id="theme" aria-label="Mode sombre" aria-pressed="false" title="Changer de thème"><span class="sun">@icon(sun)</span><span class="moon">@icon(moon)</span></button>
+<button id="refresh" title="Actualiser" aria-label="Actualiser">@icon(refresh-cw)</button></div>
+<section id="overview">
+<div class="hero panel"><article><div id="status" role="status" class="badge">Recherche en cours</div>
+<h2 id="modelName">Imprimante locale</h2><p id="identity" role="status"></p><p id="subtitle" role="status"></p><label id="pickerWrap" hidden>Imprimante<select id="picker"></select></label>
+<div class="manual" id="manualWrap"><input id="manualIp" placeholder="IP manuelle (ex. 192.168.1.50)" aria-label="Adresse IPv4 manuelle"><button id="manualGo" type="button">Connecter</button></div>
+</article>@printer</div>
+<div class="panel box" id="lostHelp" hidden><h2>Imprimante introuvable</h2><ul>
+<li>Vérifiez que le voyant Wi-Fi de l’imprimante est allumé fixe et que le Mac est sur le même réseau.</li>
+<li>Saisissez l’adresse IP de l’imprimante dans le champ ci-dessus.</li>
+<li>Pour la reconfigurer, connectez vous-même le Mac au Wi-Fi Direct de l’imprimante (souvent « DIRECT-… »), puis revenez ici.</li>
+<li id="hintLine" hidden></li></ul></div>
+<div class="grid">
+<div class="panel box"><h2>@icon(droplet)Niveaux d’encre</h2>
+<div id="legacyInk">
+<div class="ink"><div class="row">Noir<span class="number" id="k">—</span></div><div class="track"><div id="kbar"></div></div></div>
+<div class="ink"><div class="row">Couleurs<span class="number" id="c">—</span></div><div class="track"><div id="cbar"></div></div></div>
+</div>
+<div id="supplies" hidden></div>
+</div>
+<div class="panel box"><button class="action" data-go="1"><i>@icon(printer)</i>Imprimer @icon(chevron-right)</button>
+<button class="action" data-go="2"><i>@icon(scan-line)</i>Numériser @icon(chevron-right)</button>
+</div></div></section>
+@workspaceHTML
+<section class="panel" id="details" hidden></section>
+</div></main>
+<script>
+const el=id=>document.getElementById(id), pages=['Vue d’ensemble','Impression','Numérisation','Informations','Configuration Wi-Fi']
+let page=0, directLink=false, online=false, unstable=false, failures=0, state='', printing=[], scan=[], busy=false, previousAnswer='', discovered=[], selectedPrinter=0, isPaired=false, hasEws=false
+let wanted=false, wantFull=false, lastRead=0, timer=0
+// Reconnaissance (sens B) : jamais d'identifiant, seulement l'état. hint : passerelle d'une plage HP qui n'a pas répondu.
+let info={identity:'',remembered:false,approximate:false,hint:''}, searching=false, expired=false, foundNotice=false
+const mode=matchMedia('(prefers-color-scheme: dark)')
+function theme(dark){document.body.classList.toggle('dark',dark);el('theme').setAttribute('aria-pressed',String(dark))}
+theme(mode.matches)
+el('theme').onclick=()=>theme(!document.body.classList.contains('dark'))
+const has=(list,v)=>list.includes('v='+v)
+const ready=()=>online&&!unstable
+const palette={'#00ffff':'#00abd9','#ff00ff':'#e44799','#ffff00':'#f5c12b'}
+function supplyColor(c,name){
+ if(/^#[0-9a-f]{6}$/i.test(c))return c
+ // Cartouche multicolore (ex. « #00FFFF#FF00FF#FFFF00 » en IPP) : une bande par couleur, avant toute couleur seule.
+ const hexes=(c.match(/#[0-9a-f]{6}/gi)||[]).map(h=>palette[h.toLowerCase()]||h)
+ if(hexes.length>1)return 'linear-gradient(90deg,'+hexes.map((h,i)=>h+' '+(i*100/hexes.length).toFixed(1)+'% '+((i+1)*100/hexes.length).toFixed(1)+'%').join(',')+')'
+ const s=(c+' '+name).toLowerCase()
+ if(s.includes('tricolor')||s.includes('tri-color')||s.includes('cmy'))return 'linear-gradient(90deg,#00abd9 0 33%,#e44799 33% 66%,#f5c12b 66%)'
+ if(s.includes('cyan')||s.includes('#00ffff'))return '#00abd9'
+ if(s.includes('magenta')||s.includes('#ff00ff'))return '#e44799'
+ if(s.includes('yellow')||s.includes('jaune')||s.includes('#ffff00'))return '#e6b400'
+ return 'var(--ink)'
+}
+// Libellés français des barres : « Noir » et « Couleurs » plutôt que le nom anglais de la cartouche.
+function supplyLabel(c,name){
+ const s=(c+' '+name).toLowerCase()
+ if((c.match(/#[0-9a-f]{6}/gi)||[]).length>1)return 'Couleurs'
+ if(s.includes('#000000')||/black|noir/.test(s))return 'Noir'
+ if(/tri-?colou?r|cmy|colou?r|couleur/.test(s))return 'Couleurs'
+ if(s.includes('cyan'))return 'Cyan'
+ if(s.includes('magenta'))return 'Magenta'
+ if(s.includes('yellow')||s.includes('jaune'))return 'Jaune'
+ return name
+}
+function renderSupplies(list){
+ const items=list.filter(v=>v.startsWith('supply=')).map(v=>{
+  const [idx,pct,color,kind,name]=v.slice(7).split(':')
+  return {pct,color,kind,name:name||'Cartouche'}
+ })
+ const legacy=el('legacyInk'), box=el('supplies')
+ if(!items.length){legacy.hidden=false;box.hidden=true;box.replaceChildren();return}
+ legacy.hidden=true;box.hidden=false;box.replaceChildren()
+ for(const item of items){
+  const wrap=document.createElement('div');wrap.className='ink'
+  const row=document.createElement('div');row.className='row'
+  const lbl=document.createElement('span');lbl.textContent=supplyLabel(item.color||'',item.name)
+  const val=document.createElement('span');val.className='number'
+  const n=Number(item.pct)
+  const isPct=Number.isInteger(n)&&n>=0&&n<=100
+  val.textContent=isPct?n+' %':item.pct==='ok'?'OK':'—'
+  row.append(lbl,val)
+  const track=document.createElement('div');track.className='track'
+  const fill=document.createElement('div')
+  fill.style.width=(isPct?n:item.pct==='ok'?100:0)+'%'
+  fill.style.background=supplyColor(item.color||'',item.name)
+  track.append(fill);wrap.append(row,track);box.append(wrap)
+ }
+}
+function draw(){
+ const dpi=scan.filter(v=>v.startsWith('x=')&&scan.includes('y='+v.slice(2))).map(v=>Number(v.slice(2))).sort((a,b)=>a-b)
+ const warnings={'media-empty':'Bac vide','media-low':'Peu de papier','media-needed':'Ajoutez du papier','media-jam':'Bourrage papier','door-open':'Porte ouverte','cover-open':'Capot ouvert','marker-supply-empty':'Cartouche vide','marker-supply-low':'Encre faible',paused:'En pause','input-tray-missing':'Bac absent'}
+ const warning=printing.map(v=>v.startsWith('alert=')&&warnings[v.slice(6)]).filter(Boolean).join(' · ')
+ const paper=printing.filter(v=>v.startsWith('alert=media-')||v==='alert=input-tray-missing').map(v=>warnings[v.slice(6)]).join(' · ')
+ const queue=printing.find(v=>v.startsWith('queued-job-count='))?.split('=')[1]
+ const align=printing.includes('align')
+ const modelName=printing.find(v=>v.startsWith('model='))?.slice(6)
+ const fw=printing.find(v=>v.startsWith('fw='))?.slice(3)
+ const isHp=(modelName||'').toLowerCase().includes('hp')
+ el('modelName').textContent=modelName||'Imprimante locale'
+ const pickerWrap=el('pickerWrap'), picker=el('picker')
+ pickerWrap.hidden=directLink||discovered.length<2
+ if(!pickerWrap.hidden){
+  picker.replaceChildren(...discovered.map((n,i)=>new Option(n,i)))
+  picker.value=String(selectedPrinter)
+ }
+ const summary=directLink?'Wi-Fi Direct':online?'En ligne':state==='profile'?'Profil différent':'Non détectée'
+ el('status').textContent=!state||searching?'Recherche en cours':unstable?'Connexion instable':summary
+ el('status').classList.toggle('online',online)
+ el('subtitle').textContent=!state||directLink?'':unstable?'Nouvelle tentative…':!online?'Vérifiez la connexion':warning||(printing.includes('printer-state=5')?'Imprimante arrêtée':printing.includes('printer-state=4')?'Impression en cours':align?'Alignement à prévoir':'')
+ const inB=online&&!directLink&&!unstable
+ el('identity').textContent=foundNotice&&inB?'Imprimante retrouvée sur votre réseau':!inB?'':info.identity==='known'?'Votre imprimante':info.identity==='new'?'Nouvelle imprimante détectée':''
+ // Introuvable : aucun signal après les nouvelles tentatives, ou Transition sans résultat au bout de 3 minutes.
+ const lost=!!state&&!online&&!directLink&&!awaiting&&!searching&&(failures>=2||expired)
+ el('lostHelp').hidden=!lost||page!==0
+ el('hintLine').hidden=!info.hint
+ el('hintLine').textContent=info.hint?'Le Mac est dans une plage Wi-Fi Direct HP mais '+info.hint+' ne répond pas comme une imprimante. S’il s’agit bien d’elle, saisissez '+info.hint+' ci-dessus.':''
+ el('heading').textContent=pages[page]
+ document.querySelectorAll('nav button').forEach((b,i)=>i===page?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))
+ el('refresh').hidden=page!==0
+ el('overview').hidden=page!==0
+ const details=el('details');details.hidden=page!==3
+ renderSupplies(online?printing:[])
+ // Wi-Fi de l'imprimante sans lecture IPP : la marque est inconnue, la configuration HP reste proposée (vérifiée par certificat).
+ workspace(dpi,isHp||(directLink&&!modelName))
+ if(page!==3)return
+ const fmts=['application/pdf','image/pwg-raster','image/urf','image/jpeg'].filter(f=>has(printing,f)).join(' · ')||'—'
+ const rows=[['Imprimante',modelName||'—'],['Firmware',fw||'—'],['Formats IPP',fmts],['En attente',queue??'—'],['Papier',paper||(printing.includes('alert=none')?'Aucune alerte':'—')]]
+ if(online&&info.identity)rows.push(['Reconnaissance',(info.identity==='known'?'Votre imprimante':'Nouvelle imprimante')+' · '+(info.approximate?'Reconnaissance approximative':'par identifiant')])
+ if(isHp)rows.push(['Appairage TLS',isPaired?'Enregistré':'Non appairée'])
+ details.replaceChildren()
+ for(const pair of rows){const row=document.createElement('div');row.className='row'
+ for(const value of pair){const s=document.createElement('span');s.textContent=value;row.append(s)}details.append(row)}
+ const actions=document.createElement('div');actions.className='maintenance'
+ if(isHp){
+  for(const [id,title] of [['clean','Nettoyer les têtes'],['align',align?'Aligner les cartouches · recommandé':'Aligner les cartouches']]){
+   const b=document.createElement('button');b.textContent=title;b.disabled=!ready()||active||probing;b.onclick=()=>{if(!ready()||active||probing)return;active=true;sync();message('Confirmation…');send(id)};actions.append(b)
+  }
+ }
+ if(hasEws&&ready()){
+  const w=document.createElement('button');w.textContent='Ouvrir la page web locale';w.disabled=active||probing;w.onclick=()=>send('openEWS');actions.append(w)
+ }
+ if(isPaired){
+  const u=document.createElement('button');u.textContent='Oublier l’appairage';u.disabled=active||probing;u.onclick=()=>{if(active||probing)return;send('unpair')};actions.append(u)
+ }
+ details.append(actions)
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
+ page=Number(b.dataset.go);foundNotice=false;draw()
+ if(page===4)wifiArrive()
+ const section=el(['overview','printWork','scanWork','details','network'][page]);section.classList.remove('enter');void section.offsetWidth;section.classList.add('enter')
+ window.scrollTo(0,0)
+})
+window.receive=(raw,direct=false,printers=discovered,selected=selectedPrinter,paired=isPaired,ews=hasEws,details=info)=>{
+ const listChanged=JSON.stringify(printers)!==JSON.stringify(discovered)||selected!==selectedPrinter||paired!==isPaired||ews!==hasEws||JSON.stringify(details)!==JSON.stringify(info)||searching
+ discovered=printers;selectedPrinter=selected;isPaired=paired;hasEws=ews;info=details;searching=false
+ const switched=directLink!==direct
+ const code0=raw.trim().split('|')[0]
+ // Un seul échec ne suffit pas à déclarer l'imprimante perdue : on garde l'affichage et on réessaie.
+ if(code0!=='ok'&&!direct&&online&&!unstable&&!awaiting){unstable=true;failures=1;endRefresh();draw();return}
+ failures=code0==='ok'||direct?0:failures+1
+ const recovered=unstable;unstable=false
+ if(!switched && !listChanged && !recovered && raw===previousAnswer && !awaiting){endRefresh();return}
+ previousAnswer=raw
+ directLink=direct
+ if(switched){
+  page=direct?4:0
+  if(!awaiting)el('directMessage').textContent=''
+  clearNetworks()
+  window.scrollTo(0,0)
+ }
+ const [code,p,s,k,c]=raw.trim().split('|');state=code;online=code==='ok'
+ printing=online&&p?p.split(','):[];scan=online&&s?s.split(','):[]
+ for(const [id,n] of [['k',k],['c',c]]){
+ const valid=online&&n!==undefined&&n!==''
+ el(id).textContent=valid?n+' %':'—';el(id+'bar').style.width=valid?n+'%':'0%'
+ }
+ if(online)expired=false
+ // Transition : l'imprimante configurée est retrouvée par son empreinte sur le réseau local.
+ if(awaiting && online && !direct && (info.identity==='known'||!info.remembered||!awaitKnown)){
+  clearTimeout(verifyTimer)
+  awaiting=false;foundNotice=true;page=0
+  el('directMessage').textContent='Imprimante retrouvée sur votre réseau.'
+ }
+ endRefresh();draw()
+ if(switched&&direct){el('direct').focus();wifiArrive()}
+}
+el('picker').onchange=e=>send('printer',{index:Number(e.target.value)})
+el('manualGo').onclick=()=>send('manualIp',{ip:el('manualIp').value})
+el('manualIp').onkeydown=e=>{if(e.key==='Enter')send('manualIp',{ip:el('manualIp').value})}
+// Actualisation : à l'ouverture, après chaque impression, sur Actualiser, au changement de réseau ou d'imprimante,
+// et au plus toutes les 5 minutes (une imprimante en réseau peut servir à d'autres postes). 0 pour aucune.
+const PERIOD=300000
+function nextDelay(){
+ if(document.hidden||!document.hasFocus()||active||probing)return 0
+ if(unstable)return 3000
+ return PERIOD
+}
+function schedule(){clearTimeout(timer);const d=nextDelay();timer=d?setTimeout(()=>refresh(),d):0}
+// force : demande de l'utilisateur ou changement d'imprimante ou de réseau. Lecture complète, sans délai minimal.
+function refresh(force=false){
+ if(active||probing||busy){wanted=true;wantFull=wantFull||force;return}
+ if(!force&&Date.now()-lastRead<3000){schedule();return}
+ const full=force||wantFull
+ wanted=wantFull=false
+ busy=true;lastRead=Date.now();clearTimeout(timer)
+ el('refresh').disabled=true
+ window.webkit.messageHandlers.refresh.postMessage(full?'read-full':'read')
+}
+// deferred : l'hôte était occupé, la lecture sera relancée à la fin de la tâche.
+function endRefresh(deferred=false){
+ busy=false
+ el('refresh').disabled=active||probing
+ if(deferred)wanted=true
+ if(wanted&&!deferred&&!active&&!probing)refresh(wantFull)
+ else schedule()
+}
+// Le Mac a changé de réseau : lecture complète immédiate, attente hors ligne remise à 10 s.
+function networkChanged(){if(!online)failures=0;if(!online||directLink){searching=true;draw()}refresh(true)}
+function resume(){if(wanted&&!busy&&!active&&!probing)refresh(wantFull);else if(!busy)schedule()}
+@workspaceJS
+el('refresh').onclick=()=>refresh(true)
+// Retour sur la fenêtre : lecture seulement si la dernière date de plus de 5 minutes.
+const backAgain=()=>Date.now()-lastRead>=PERIOD?refresh():schedule()
+window.addEventListener('focus',backAgain)
+window.addEventListener('blur',schedule)
+document.addEventListener('visibilitychange',()=>document.hidden?schedule():backAgain())
+refresh(true)
+</script></body></html>
