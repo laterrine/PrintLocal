@@ -21,3 +21,13 @@ Le nom du rapport UTC apparaît dans le terminal. Lire le JSON dans `reports/` (
 ## Wi-Fi Direct sans Internet sur ce Mac
 
 Ouvrir Diagnostic-HP.command dans le Finder avant de quitter le réseau habituel. Le lanceur attend la confirmation au clavier. Passer manuellement sur le Wi-Fi Direct de la HP, puis appuyer sur Entrée dans Terminal. Attendre la confirmation d’enregistrement avant de rétablir Internet. Le rapport reste dans reports/ même après la déconnexion. Le lanceur utilise Python Homebrew dans /opt/homebrew/bin.
+
+## Inspirations
+
+Projets étudiés en lecture seule pour comprendre les protocoles d’imprimantes. Aucun code de ces projets n’est repris dans PrintLocal : l’implémentation est indépendante.
+
+- [Inkvolt](https://github.com/gabandres/inkvolt) (MIT, sauf le module `pdf/` en AGPL-3.0) : client IPP, eSCL, LEDM, CDM et SNMP. Référence pour les protocoles à parler et pour la séparation entre le moteur et les adaptateurs propres à chaque système.
+- [NAPS2](https://github.com/cyanfish/naps2) (GPL-2.0 ou ultérieure, `NAPS2.Escl` en LGPL-2.1 ou ultérieure) : référence pour la découverte réseau et les capacités des scanners en eSCL.
+- [hp-printer-wifi-setup](https://github.com/embeddedt/hp-printer-wifi-setup) (licence non identifiée) : étude de la configuration Wi-Fi des HP par LEDM.
+- [node-hp-scan-to](https://github.com/manuc66/node-hp-scan-to) (MIT) : piste pour le choix du protocole de numérisation HP et le repli eSCL.
+- [Gist de ybart](https://gist.github.com/ybart/8be271ae6b61997fefbd03a1f4221573) (licence non explicite) : consulté, non retenu.
